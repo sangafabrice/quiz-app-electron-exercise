@@ -1,0 +1,16 @@
+{
+  "name": "electron-quiz-app",
+  "version": "1.0.0",
+  "description": "Simple Electron Quiz App",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron ."
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "module",
+  "devDependencies": {
+    "electron": "^42.1.0"
+  }
+}

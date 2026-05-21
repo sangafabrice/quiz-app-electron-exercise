@@ -1,0 +1,174 @@
+[
+  { "question": "What does HTML stand for?", "options": ["Hyper Text Markup Language", "High Text Machine Language", "Home Tool Markup Language", "Hyper Transfer Markup Language"], "answer": 0 },
+  { "question": "What does CSS stand for?", "options": ["Cascading Style Sheets", "Color Style Sheets", "Creative Style System", "Computer Style Sheets"], "answer": 0 },
+  { "question": "Which language runs in a web browser?", "options": ["Java", "C", "Python", "JavaScript"], "answer": 3 },
+  { "question": "Which company developed Electron?", "options": ["Google", "Microsoft", "GitHub", "Apple"], "answer": 2 },
+  { "question": "Which symbol is used for comments in JavaScript?", "options": ["//", "<!-- -->", "##", "**"], "answer": 0 },
+  { "question": "What does DOM stand for?", "options": ["Document Object Model", "Data Object Model", "Digital Ordinance Model", "Desktop Object Module"], "answer": 0 },
+  { "question": "Which keyword declares a variable in JavaScript?", "options": ["var", "int", "string", "define"], "answer": 0 },
+  { "question": "Which operator is used for strict equality?", "options": ["==", "===", "=", "!="], "answer": 1 },
+  { "question": "Which method converts JSON to object?", "options": ["JSON.parse()", "JSON.stringify()", "JSON.convert()", "JSON.object()"], "answer": 0 },
+  { "question": "Which method converts object to JSON?", "options": ["JSON.parse()", "JSON.stringify()", "JSON.toJSON()", "JSON.encode()"], "answer": 1 },
+
+  { "question": "What is 2 + 2?", "options": ["3", "4", "5", "6"], "answer": 1 },
+  { "question": "What is 10 / 2?", "options": ["2", "5", "10", "20"], "answer": 1 },
+  { "question": "What is 5 * 3?", "options": ["15", "10", "8", "20"], "answer": 0 },
+  { "question": "What is 9 - 4?", "options": ["3", "4", "5", "6"], "answer": 2 },
+
+  { "question": "Which is NOT a programming language?", "options": ["Python", "Java", "HTML", "C++"], "answer": 2 },
+  { "question": "Which is a frontend framework?", "options": ["React", "Node.js", "Django", "Flask"], "answer": 0 },
+  { "question": "Which is used for styling web pages?", "options": ["HTML", "CSS", "Python", "SQL"], "answer": 1 },
+  { "question": "Which database uses tables?", "options": ["MongoDB", "MySQL", "Redis", "Firebase"], "answer": 1 },
+
+  { "question": "What does CPU stand for?", "options": ["Central Processing Unit", "Computer Personal Unit", "Central Program Utility", "Control Processing Unit"], "answer": 0 },
+  { "question": "What does RAM stand for?", "options": ["Random Access Memory", "Read Access Memory", "Run Accept Memory", "Rapid Action Memory"], "answer": 0 },
+
+  { "question": "Which protocol is used for websites?", "options": ["HTTP", "FTP", "SMTP", "SSH"], "answer": 0 },
+  { "question": "Which port is default for HTTP?", "options": ["80", "21", "22", "443"], "answer": 0 },
+  { "question": "Which port is HTTPS?", "options": ["443", "80", "21", "25"], "answer": 0 },
+
+  { "question": "Which is a backend language?", "options": ["Node.js", "HTML", "CSS", "XML"], "answer": 0 },
+  { "question": "Which is a JavaScript runtime?", "options": ["Node.js", "Django", "Laravel", "Spring"], "answer": 0 },
+
+  { "question": "Which company created Windows?", "options": ["Apple", "Microsoft", "Google", "IBM"], "answer": 1 },
+  { "question": "Which company created iOS?", "options": ["Apple", "Microsoft", "Google", "Intel"], "answer": 0 },
+
+  { "question": "Which is a version control system?", "options": ["Git", "Docker", "Nginx", "Linux"], "answer": 0 },
+  { "question": "Which command initializes Git?", "options": ["git start", "git init", "git begin", "git new"], "answer": 1 },
+
+  { "question": "Which is used to install Node packages?", "options": ["npm", "git", "pip", "apt"], "answer": 0 },
+
+  { "question": "What is 3^2?", "options": ["6", "9", "12", "8"], "answer": 1 },
+
+  { "question": "Which data structure uses LIFO?", "options": ["Queue", "Stack", "Array", "Tree"], "answer": 1 },
+
+  { "question": "Which data structure uses FIFO?", "options": ["Stack", "Queue", "Graph", "Heap"], "answer": 1 },
+
+  { "question": "Which is NOT an OS?", "options": ["Linux", "Windows", "Oracle", "macOS"], "answer": 2 },
+
+  { "question": "Which is open source OS?", "options": ["Linux", "Windows", "iOS", "macOS"], "answer": 0 },
+
+  { "question": "Which is used for APIs?", "options": ["REST", "CSS", "HTML", "XML only"], "answer": 0 },
+
+  { "question": "Which format is lightweight data exchange?", "options": ["JSON", "HTML", "PDF", "DOC"], "answer": 0 },
+
+  { "question": "Which keyword defines a function in JS?", "options": ["function", "def", "method", "func"], "answer": 0 },
+
+  { "question": "Which is NOT a loop in JS?", "options": ["for", "while", "foreach", "loop"], "answer": 3 },
+
+  { "question": "Which loop runs at least once?", "options": ["for", "while", "do...while", "foreach"], "answer": 2 },
+
+  { "question": "Which is a cloud provider?", "options": ["AWS", "Photoshop", "Linux", "Git"], "answer": 0 },
+
+  { "question": "Which is used for containers?", "options": ["Docker", "Git", "Node", "React"], "answer": 0 },
+
+  { "question": "Which is a UI library?", "options": ["React", "Express", "MongoDB", "MySQL"], "answer": 0 },
+
+  { "question": "Which is used for mobile apps?", "options": ["Flutter", "C", "SQL", "HTML"], "answer": 0 },
+
+  { "question": "Which is NOT a browser?", "options": ["Chrome", "Firefox", "Linux", "Edge"], "answer": 2 },
+
+  { "question": "Which company created Android?", "options": ["Google", "Apple", "Microsoft", "IBM"], "answer": 0 },
+
+  { "question": "Which is used for encryption?", "options": ["HTTPS", "HTTP", "FTP", "SMTP"], "answer": 0 },
+
+  { "question": "Which is a NoSQL database?", "options": ["MongoDB", "MySQL", "PostgreSQL", "Oracle"], "answer": 0 },
+
+  { "question": "Which is relational database?", "options": ["MySQL", "MongoDB", "Firebase", "Redis"], "answer": 0 },
+
+  { "question": "Which language is strongly typed?", "options": ["Java", "JavaScript", "HTML", "CSS"], "answer": 0 },
+
+  { "question": "Which is interpreted language?", "options": ["Python", "C", "C++", "Assembly"], "answer": 0 },
+
+  { "question": "Which is compiled language?", "options": ["C", "Python", "JS", "PHP"], "answer": 0 },
+
+  { "question": "Which is NOT an algorithm?", "options": ["Sorting", "Searching", "Loop", "Binary Search"], "answer": 2 },
+
+  { "question": "Which is used for UI design?", "options": ["Figma", "Node.js", "Git", "Docker"], "answer": 0 },
+
+  { "question": "Which is a programming paradigm?", "options": ["OOP", "HTTP", "JSON", "HTML"], "answer": 0 },
+
+  { "question": "Which is NOT a data type in JS?", "options": ["String", "Boolean", "Integer", "Object"], "answer": 2 },
+
+  { "question": "Which is used for debugging?", "options": ["Console", "Compiler", "Router", "Database"], "answer": 0 },
+
+  { "question": "Which is used for styling frameworks?", "options": ["Bootstrap", "Node", "Express", "Git"], "answer": 0 },
+
+  { "question": "Which is a JS framework?", "options": ["Angular", "Laravel", "Django", "Spring"], "answer": 0 },
+
+  { "question": "Which is NOT a web technology?", "options": ["HTML", "CSS", "JavaScript", "C++"], "answer": 3 },
+
+  { "question": "Which is used for routing?", "options": ["Express", "CSS", "HTML", "JSON"], "answer": 0 },
+
+  { "question": "Which is used for authentication?", "options": ["JWT", "HTML", "CSS", "XML"], "answer": 0 },
+
+  { "question": "Which is a markup language?", "options": ["HTML", "Java", "Python", "C"], "answer": 0 },
+
+  { "question": "Which is NOT a database?", "options": ["MySQL", "MongoDB", "Excel", "Redis"], "answer": 2 },
+
+  { "question": "Which is used for networking?", "options": ["TCP/IP", "HTML", "CSS", "JS"], "answer": 0 },
+
+  { "question": "Which is used for async JS?", "options": ["Promise", "Loop", "Class", "Array"], "answer": 0 },
+
+  { "question": "Which is used for web servers?", "options": ["Nginx", "React", "MongoDB", "CSS"], "answer": 0 },
+
+  { "question": "Which is NOT frontend?", "options": ["React", "Vue", "Angular", "Node.js"], "answer": 3 },
+
+  { "question": "Which is backend framework?", "options": ["Express", "HTML", "CSS", "Bootstrap"], "answer": 0 },
+
+  { "question": "Which is used for file transfer?", "options": ["FTP", "HTTP", "HTML", "CSS"], "answer": 0 },
+
+  { "question": "Which is used for cloud storage?", "options": ["AWS S3", "CSS", "HTML", "JS"], "answer": 0 },
+
+  { "question": "Which is NOT programming concept?", "options": ["Variable", "Loop", "Style", "Function"], "answer": 2 },
+
+  { "question": "Which is used for versioning?", "options": ["Git", "Docker", "Node", "React"], "answer": 0 },
+
+  { "question": "Which is used for containers?", "options": ["Docker", "Git", "NPM", "CSS"], "answer": 0 },
+
+  { "question": "Which is used for mobile UI?", "options": ["Flutter", "SQL", "HTML", "CSS"], "answer": 0 },
+
+  { "question": "Which is NOT browser engine?", "options": ["Blink", "WebKit", "V8", "Tensor"], "answer": 3 },
+
+  { "question": "Which is JS engine?", "options": ["V8", "MySQL", "Apache", "Nginx"], "answer": 0 },
+
+  { "question": "Which is used for caching?", "options": ["Redis", "HTML", "CSS", "JS"], "answer": 0 },
+
+  { "question": "Which is used for logs?", "options": ["Console", "Database", "Router", "CSS"], "answer": 0 },
+
+  { "question": "Which is used for API calls?", "options": ["Fetch", "Loop", "Class", "Array"], "answer": 0 },
+
+  { "question": "Which is used for async operations?", "options": ["Promise", "HTML", "CSS", "XML"], "answer": 0 },
+
+  { "question": "Which is NOT JS framework?", "options": ["React", "Vue", "Angular", "Django"], "answer": 3 },
+
+  { "question": "Which is Python framework?", "options": ["Django", "React", "Laravel", "Spring"], "answer": 0 },
+
+  { "question": "Which is PHP framework?", "options": ["Laravel", "Django", "React", "Angular"], "answer": 0 },
+
+  { "question": "Which is Java framework?", "options": ["Spring", "React", "Vue", "CSS"], "answer": 0 },
+
+  { "question": "Which is used for HTTP requests?", "options": ["Axios", "CSS", "HTML", "JSON"], "answer": 0 },
+
+  { "question": "Which is NOT a protocol?", "options": ["HTTP", "FTP", "TCP", "HTML"], "answer": 3 },
+
+  { "question": "Which is used for communication?", "options": ["API", "CSS", "HTML", "JS"], "answer": 0 },
+
+  { "question": "Which is used for real-time apps?", "options": ["WebSocket", "HTML", "CSS", "SQL"], "answer": 0 },
+
+  { "question": "Which is used for state management?", "options": ["Redux", "HTML", "CSS", "JS"], "answer": 0 },
+
+  { "question": "Which is NOT logic gate?", "options": ["AND", "OR", "NOT", "CSS"], "answer": 3 },
+
+  { "question": "Which is binary system base?", "options": ["2", "10", "8", "16"], "answer": 0 },
+
+  { "question": "Which is hexadecimal base?", "options": ["16", "10", "2", "8"], "answer": 0 },
+
+  { "question": "Which is decimal base?", "options": ["10", "2", "8", "16"], "answer": 0 },
+
+  { "question": "Which is NOT hardware?", "options": ["CPU", "RAM", "Keyboard", "HTML"], "answer": 3 },
+
+  { "question": "Which is input device?", "options": ["Keyboard", "Monitor", "Printer", "Speaker"], "answer": 0 },
+
+  { "question": "Which is output device?", "options": ["Monitor", "Mouse", "Keyboard", "Scanner"], "answer": 0 }
+]

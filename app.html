@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Quiz App</title>
+
+    <link rel="stylesheet" href="reset.css">
+
+    <style>
+        * {
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            align-items: center;
+            background: linear-gradient(135deg, #1e1e2f, #2d2d44);
+            color: white;
+            display: flex;
+            height: 100vh;
+            justify-content: center;
+            margin: 0;
+            overflow: hidden;
+        }
+
+        form {
+            align-items: center;
+            background: rgba(255, 255, 255, 0.08);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 18px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+            display: none;
+            flex-direction: column;
+            gap: 25px;
+            justify-content: center;
+            min-height: 420px;
+            padding: 40px;
+            position: absolute;
+            width: 420px;
+            backdrop-filter: blur(10px);
+        }
+
+        form.active {
+            display: flex;
+        }
+
+        label {
+            font-size: 1.2rem;
+            font-weight: bold;
+            text-align: center;
+        }
+
+        #questionLabel {
+            font-size: 1.5rem;
+        }
+
+        #scoreLabel {
+            font-size: 4rem;
+            color: #ffd54a;
+        }
+
+        input[type="text"] {
+            background: rgba(255, 255, 255, 0.12);
+            border: none;
+            border-radius: 10px;
+            color: white;
+            font-size: 1rem;
+            outline: none;
+            padding: 14px;
+            width: 100%;
+        }
+
+        input[type="text"]::placeholder {
+            color: rgba(255, 255, 255, 0.7);
+        }
+
+        .answer-group {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            width: 100%;
+        }
+
+        .answer-group label {
+            align-items: center;
+            background: rgba(255, 255, 255, 0.08);
+            border-radius: 10px;
+            cursor: pointer;
+            display: flex;
+            font-size: 1rem;
+            font-weight: normal;
+            gap: 10px;
+            padding: 14px;
+            transition: 0.2s;
+        }
+
+        .answer-group label:hover {
+            background: rgba(255, 255, 255, 0.16);
+            transform: translateY(-2px);
+        }
+
+        .answer-group label:has(input:checked) {
+            background: rgba(255, 255, 255, 0.16);
+        }
+
+        input[type="radio"] {
+            transform: scale(1.2);
+        }
+
+        button {
+            background: #ffd54a;
+            border: none;
+            border-radius: 10px;
+            color: #222;
+            cursor: pointer;
+            font-size: 1rem;
+            font-weight: bold;
+            padding: 12px 22px;
+            transition: 0.2s;
+        }
+
+        button:hover {
+            transform: scale(1.05);
+        }
+
+        div:has(button) {
+            display: flex;
+            gap: 15px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- LOGIN SCREEN -->
+    <form id="login" class="active">
+
+        <input id="playerNameTextbox" type="text" placeholder="Enter your name...">
+
+        <button type="submit" id="playButton">
+            Play
+        </button>
+
+    </form>
+
+    <!-- QUESTION 1 -->
+    <form id="question1">
+
+        <label id="questionLabel">
+            Question 1
+        </label>
+
+        <div class="answer-group">
+
+            <label>
+                <input type="radio" name="answerRadio1" value="A">
+                Answer text A
+            </label>
+
+            <label>
+                <input type="radio" name="answerRadio1" value="B">
+                Answer text B
+            </label>
+
+        </div>
+
+        <button type="submit" name="nextButton">
+            Next
+        </button>
+
+    </form>
+
+    <!-- QUESTION 2 -->
+    <form id="question2">
+
+        <label id="questionLabel">
+            Question 2
+        </label>
+
+        <div class="answer-group">
+
+            <label>
+                <input type="radio" name="answerRadio2" value="A">
+                Answer text A
+            </label>
+
+            <label>
+                <input type="radio" name="answerRadio2" value="B">
+                Answer text B
+            </label>
+
+        </div>
+
+        <div>
+
+            <button type="button" name="backButton">
+                Back
+            </button>
+
+            <button type="submit" name="nextButton">
+                Next
+            </button>
+
+        </div>
+
+    </form>
+
+    <!-- QUESTION 3 -->
+    <form id="question3">
+
+        <label id="questionLabel">
+            Question 3
+        </label>
+
+        <div class="answer-group">
+
+            <label>
+                <input type="radio" name="answerRadio3" value="A">
+                Answer text A
+            </label>
+
+            <label>
+                <input type="radio" name="answerRadio3" value="B">
+                Answer text B
+            </label>
+
+        </div>
+
+        <div>
+
+            <button type="button" name="backButton">
+                Back
+            </button>
+
+            <button type="submit" name="nextButton">
+                End
+            </button>
+
+        </div>
+
+    </form>
+
+    <!-- RESULT SCREEN -->
+    <form id="result">
+
+        <label id="scoreLabel">
+            0/3
+        </label>
+
+        <div>
+
+            <button type="button" id="homeButton">
+                Home
+            </button>
+
+            <button type="submit" id="replayButton">
+                Replay
+            </button>
+
+        </div>
+
+    </form>
+
+    <script>
+        const { ipcRenderer } = require('electron');
+
+        const login = document.querySelector('#login');
+        const question1 = document.querySelector('#question1');
+        const question2 = document.querySelector('#question2');
+        const question3 = document.querySelector('#question3');
+        const result = document.querySelector('#result');
+
+        const playButton = document.querySelector('#playButton');
+        const homeButton = document.querySelector('#homeButton');
+        const replayButton = document.querySelector('#replayButton');
+        const playerNameTextbox = document.querySelector('#playerNameTextbox');
+
+        // Use NAME selectors because the buttons use name=""
+        const nextButtons = document.querySelectorAll('[name="nextButton"]');
+        const backButtons = document.querySelectorAll('[name="backButton"]');
+
+        const forms = [...document.forms];
+        playButton.disabled = true;
+
+        let currentIndex = 0;
+        let currentQuestions = [];
+        let userAnswers = {};
+
+        // Show form
+        function showForm(index) {
+
+            forms[currentIndex].classList.remove('active');
+            forms[index].classList.add('active');
+
+            currentIndex = index;
+        }
+
+        // Load random questions from main process
+        async function loadRandomQuestions() {
+            try {
+                currentQuestions = await ipcRenderer.invoke('get-random-questions');
+                userAnswers = {};
+                displayQuestions();
+            } catch (error) {
+                console.error('Error loading questions:', error);
+            }
+        }
+
+        // Display loaded questions
+        function displayQuestions() {
+            const questionForms = [question1, question2, question3];
+            
+            questionForms.forEach((form, index) => {
+                if (index < currentQuestions.length) {
+                    const q = currentQuestions[index];
+                    const questionLabel = form.querySelector('#questionLabel');
+                    const answerGroup = form.querySelector('.answer-group');
+                    
+                    questionLabel.textContent = `Question ${index + 1}: ${q.question}`;
+                    answerGroup.innerHTML = '';
+                    
+                    q.options.forEach((option, optionIndex) => {
+                        const label = document.createElement('label');
+                        const input = document.createElement('input');
+                        input.type = 'radio';
+                        input.name = `answerRadio${index + 1}`;
+                        input.value = optionIndex;
+                        input.dataset.questionId = q.id;
+                        
+                        input.addEventListener('change', (e) => {
+                            userAnswers[q.id] = parseInt(e.target.value);
+                        });
+                        
+                        label.appendChild(input);
+                        label.appendChild(document.createTextNode(option));
+                        answerGroup.appendChild(label);
+                    });
+                }
+            });
+        }
+
+        // Submit answers and get score
+        async function submitAnswers() {
+            try {
+                const score = await ipcRenderer.invoke('compute-score', {
+                    questionIds: currentQuestions.map(q => q.id),
+                    userAnswers: userAnswers
+                });
+                
+                scoreLabel.textContent = `${score}/3`;
+                showForm(4); // Show result form
+            } catch (error) {
+                console.error('Error submitting answers:', error);
+            }
+        }
+
+        playerNameTextbox.oninput = function () {
+            const playerName = playerNameTextbox.value.trim();
+            playButton.disabled = !/^[a-z0-9]+$/i.test(playerName);
+        }
+        // playerNameTextbox.addEventListener("input", () => {
+        // });
+
+        // NEXT buttons
+        nextButtons.forEach((button, index) => {
+
+            button.addEventListener('click', event => {
+
+                event.preventDefault();
+
+                // If this is the last question (End button), submit answers
+                if (index === 2) {
+                    submitAnswers();
+                } else if (currentIndex < forms.length - 1) {
+                    showForm(currentIndex + 1);
+                }
+
+            });
+
+        });
+
+        // BACK buttons
+        backButtons.forEach(button => {
+
+            button.addEventListener('click', () => {
+
+                if (currentIndex > 0) {
+                    showForm(currentIndex - 1);
+                }
+
+            });
+
+        });
+
+        // PLAY button
+        playButton.addEventListener('click', event => {
+
+            event.preventDefault();
+
+            const playerName = playerNameTextbox.value.trim();
+
+            document.title = `Quiz App - ${playerName.toUpperCase()}`;
+            loadRandomQuestions();
+            showForm(1);
+
+        });
+
+        // HOME button
+        homeButton.addEventListener('click', () => {
+
+            showForm(0);
+
+        });
+
+        // REPLAY button
+        replayButton.addEventListener('click', event => {
+
+            event.preventDefault();
+
+            loadRandomQuestions();
+            showForm(1);
+
+        });
+
+    </script>
+</body>
+
+</html>
